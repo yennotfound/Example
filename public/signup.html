@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Create GIMS Account</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"></noscript>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      .signup-step2 { position: relative; transition: opacity 0.25s ease, filter 0.25s ease; }
+      .signup-step2.is-locked {
+        opacity: 0.45;
+        filter: grayscale(0.55);
+        pointer-events: none;
+        user-select: none;
+      }
+      .signup-step2.is-locked .signup-step2-lock-badge { pointer-events: auto; }
+      .signup-step2-lock-badge {
+        display: none;
+        align-items: center;
+        gap: 0.45rem;
+        background: rgba(32, 58, 115, 0.08);
+        border: 1px solid rgba(32, 58, 115, 0.22);
+        color: var(--xu-blue, #203a73);
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        padding: 0.3rem 0.7rem;
+        border-radius: 999px;
+        margin-left: 0.6rem;
+        vertical-align: middle;
+      }
+      .signup-step2.is-locked .signup-step2-lock-badge { display: inline-flex; }
+    </style>
+  </head>
+  <body class="has-hero-bg">
+    <header class="topbar" id="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/" aria-label="Go to GIMS home">
+          <div class="brand-badge">XU</div>
+          <div class="brand-title">
+            <div class="wordmark" aria-label="Xavier University Ateneo de Cagayan">
+              <div class="wordmark-xu">XAVIER UNIVERSITY</div>
+              <div class="wordmark-ateneo">Ateneo de Cagayan</div>
+            </div>
+          </div>
+        </a>
+        <div class="topbar-actions">
+          <a class="btn secondary" href="/" style="font-size:0.82rem; padding:0.4rem 0.85rem;">Already have an account? Login</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero hero-magis">
+      <div class="hero-overlay"></div>
+      <div class="hero-inner">
+        <h1>Create your GIMS account</h1>
+        <p class="muted">
+          Use your official <strong>@xu.edu.ph</strong> or <strong>@my.xu.edu.ph</strong> email address to register. We’ll send a one‑time PIN to verify
+          your email before you complete your profile.
+        </p>
+      </div>
+    </section>
+
+    <main class="container">
+      <section class="card auth-card">
+        <h2>Step 1: Verify your XU email</h2>
+        <p class="muted small">
+          Enter your Xavier Gmail address and request a 6‑digit verification PIN. This code will expire in 5 minutes.
+        </p>
+        <form id="signup-form">
+          <label>
+            XU Email Address
+            <input
+              type="email"
+              id="signup-email"
+              name="email"
+              placeholder="name@xu.edu.ph or name@my.xu.edu.ph"
+              autocomplete="email"
+              required
+            />
+          </label>
+          <div class="row" style="align-items: end;">
+            <label>
+              6 digit PIN
+              <input
+                type="text"
+                id="signup-pin"
+                name="pin"
+                placeholder="Enter 6‑digit PIN"
+                maxlength="6"
+                inputmode="numeric"
+                disabled
+              />
+            </label>
+            <button class="btn secondary" id="signup-send-pin-btn" type="button" style="margin-bottom:0.75rem;">
+              Send PIN
+            </button>
+          </div>
+          <div class="row">
+            <button class="btn" id="signup-verify-pin-btn" type="button">Verify PIN</button>
+            <button class="btn secondary" id="signup-resend-pin-btn" type="button">Resend PIN</button>
+          </div>
+          <p class="status" id="signup-email-status"></p>
+          <p class="status" id="signup-pin-status"></p>
+
+          <div class="signup-step2 is-locked" id="signup-step2">
+            <h2 style="margin-top: 1.5rem">
+              Step 2: Complete your profile
+              <span class="signup-step2-lock-badge" aria-live="polite">🔒 Verify your email first</span>
+            </h2>
+            <p class="muted small">
+              After your email is verified, fill in your employee details. All fields marked * are required.
+            </p>
+
+            <div class="row">
+              <label>
+                First Name *
+                <input type="text" id="signup-first-name" name="firstName" required />
+              </label>
+              <label>
+                Last Name *
+                <input type="text" id="signup-last-name" name="lastName" required />
+              </label>
+            </div>
+            <label>
+              Department *
+              <input type="text" id="signup-department" name="department" list="signup-department-list" autocomplete="off" placeholder="Type to search departments…" required />
+              <datalist id="signup-department-list"></datalist>
+            </label>
+            <label>
+              Position / Workforce Role *
+              <input type="text" id="signup-position" name="position" list="signup-position-list" autocomplete="off" placeholder="Type to search roles…" required />
+              <datalist id="signup-position-list"></datalist>
+            </label>
+            <label>
+              Password *
+              <input
+                type="password"
+                id="signup-password"
+                name="password"
+                autocomplete="new-password"
+                required
+              />
+              <small class="muted" style="display:block; margin-top:0.3rem; font-size:0.8rem; font-weight:400;">
+                Must be at least 8 characters and include an uppercase letter, a number, and a special character.
+              </small>
+            </label>
+            <div class="row">
+              <label>
+                Assigned Birth Sex *
+                <input type="text" id="signup-birth-sex" name="birthSex" required placeholder="Male or Female" />
+              </label>
+              <label>
+                Gender Identity (optional)
+                <input type="text" id="signup-gender-identity" name="genderIdentity" />
+              </label>
+            </div>
+
+            <div class="row">
+              <button class="btn" id="signup-submit-btn" type="button">
+                Create Account
+              </button>
+              <button class="btn secondary" id="signup-cancel-btn" type="button">
+                Clear form
+              </button>
+            </div>
+          </div>
+          <p class="status" id="signup-complete-status"></p>
+        </form>
+      </section>
+    </main>
+
+    <script src="/js/xu-departments.js"></script>
+    <script src="/js/xu-roles.js"></script>
+    <script src="/js/signup.js"></script>
+  </body>
+</html>
+
